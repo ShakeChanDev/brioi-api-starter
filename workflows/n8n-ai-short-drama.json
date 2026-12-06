@@ -1,0 +1,79 @@
+{
+  "name": "Brioi AI Short Drama Pipeline (Script -> Keyframe -> Seedance 2.5 Video)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://vip.brioi.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"claude-sonnet-5-5\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a single 5-second cinematic video prompt for a sunlit courtyard scene. Return only the prompt text.\"\n    }\n  ]\n}"
+      },
+      "id": "script-llm",
+      "name": "1. Draft Shot Prompt (Claude Sonnet 5.5)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://vip.brioi.com/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"seedance-2-5-flash\",\n  \"prompt\": {{ JSON.stringify($json.choices[0].message.content) }},\n  \"duration\": 5\n}"
+      },
+      "id": "video-submit",
+      "name": "2. Submit Video Job (Seedance 2.5 Flash)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "wait-render",
+      "name": "3. Wait 15s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1020, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://vip.brioi.com/v1/video/generations/{{ $json.id || $json.task_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "video-poll",
+      "name": "4. Poll Video Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1260, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "1. Draft Shot Prompt (Claude Sonnet 5.5)", "type": "main", "index": 0 }]] },
+    "1. Draft Shot Prompt (Claude Sonnet 5.5)": { "main": [[{ "node": "2. Submit Video Job (Seedance 2.5 Flash)", "type": "main", "index": 0 }]] },
+    "2. Submit Video Job (Seedance 2.5 Flash)": { "main": [[{ "node": "3. Wait 15s", "type": "main", "index": 0 }]] },
+    "3. Wait 15s": { "main": [[{ "node": "4. Poll Video Status", "type": "main", "index": 0 }]] }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Create one HTTP Header Auth credential in n8n: Name='Authorization', Value='Bearer sk-your-brioi-key'. Guide: https://brioi.com/en/integrations/n8n/"
+  }
+}
