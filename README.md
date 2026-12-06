@@ -9,7 +9,7 @@ Production-ready scripts, tiered cost-routing examples, and importable **n8n** w
 - **Interactive Tool Config Generators (Claude Code / Cursor / Codex / n8n / Dify)**: [brioi.com/en/integrations/](https://brioi.com/en/integrations/?from=github)
 - **API Error Clinic (429 / 403 / Cache Miss / 504)**: [brioi.com/en/errors/](https://brioi.com/en/errors/?from=github)
 - **Live Dataset — Claude Account Survival Telemetry (1,249 Tracked Accounts)**: [brioi.com/en/articles/claude-ban-stats/](https://brioi.com/en/articles/claude-ban-stats/?from=github)
-- **Machine-Readable Specs for AI Agents**: [llms-full.txt (EN)](https://brioi.com/en/llms-full.txt) · [llms-full.txt (ZH)](https://brioi.com/articles/llms-full.txt) · [Live Pricing JSON](https://brioi.com/en/pricing/data.json)
+- **Machine-Readable Specs for AI Agents**: [llms-full.txt (EN)](https://brioi.com/en/llms-full.txt) · [llms-full.txt (ZH)](https://brioi.com/llms-full.txt) · [Live Pricing JSON](https://brioi.com/en/pricing/data.json)
 
 ## About Brioi
 
