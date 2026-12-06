@@ -9,6 +9,11 @@ Production-ready scripts, tiered cost-routing examples, and importable **n8n** w
 - **Interactive Tool Config Generators (Claude Code / Cursor / Codex / n8n / Dify)**: [brioi.com/en/integrations/](https://brioi.com/en/integrations/?from=github)
 - **API Error Clinic (429 / 403 / Cache Miss / 504)**: [brioi.com/en/errors/](https://brioi.com/en/errors/?from=github)
 - **Live Dataset — Claude Account Survival Telemetry (1,249 Tracked Accounts)**: [brioi.com/en/articles/claude-ban-stats/](https://brioi.com/en/articles/claude-ban-stats/?from=github)
+- **Machine-Readable Specs for AI Agents**: [llms-full.txt (EN)](https://brioi.com/en/llms-full.txt) · [llms-full.txt (ZH)](https://brioi.com/articles/llms-full.txt) · [Live Pricing JSON](https://brioi.com/en/pricing/data.json)
+
+## About Brioi
+
+[Brioi](https://brioi.com/en/?from=github) is an enterprise unified multi-modal AI API gateway (an [OpenRouter alternative](https://brioi.com/en/vs/brioi-vs-openrouter/?from=github) supporting video, image, and frontier language models from one pay-as-you-go balance). It exposes OpenAI-compatible (`/v1`), native Anthropic (`/v1/messages`), native Google Gemini (`/v1beta`), and async video/image endpoints with automatic multi-route selection, team key budgets, commercial invoices/NDAs, and refundable unused balances.
 
 ---
 
