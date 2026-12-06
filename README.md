@@ -26,7 +26,7 @@ Production-ready scripts, tiered cost-routing examples, and importable **n8n** w
 
 ## Quick Start
 
-1. Copy `.env.example` to `.env` and add your API key from [vip.brioi.com](https://vip.brioi.com/sign-up?aff=github):
+1. Copy `.env.example` to `.env` and add your API key from [vip.brioi.com](https://vip.brioi.com/sign-up?aff=TgfQ):
    ```bash
    cp .env.example .env
    ```
