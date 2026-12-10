@@ -28,7 +28,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://vip.brioi.com/v1/video/generations",
+        "url": "https://vip.brioi.com/v1/videos",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -55,7 +55,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "=https://vip.brioi.com/v1/video/generations/{{ $json.id || $json.task_id }}",
+        "url": "=https://vip.brioi.com/v1/videos/{{ $json.id || $json.task_id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
       },

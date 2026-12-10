@@ -21,7 +21,7 @@ HEADERS = {
 def generate_video(prompt: str, model: str = "seedance-2-5-flash", duration: int = 5) -> dict:
     # 1. Submit async job (returns in ~1-3s)
     submit = requests.post(
-        f"{BASE_URL}/video/generations",
+        f"{BASE_URL}/videos",
         headers=HEADERS,
         json={"model": model, "prompt": prompt, "duration": duration},
         timeout=30,
@@ -37,7 +37,7 @@ def generate_video(prompt: str, model: str = "seedance-2-5-flash", duration: int
     # 2. Poll every 8s until terminal status
     for attempt in range(1, 46):
         time.sleep(8)
-        poll = requests.get(f"{BASE_URL}/video/generations/{task_id}", headers=HEADERS, timeout=20)
+        poll = requests.get(f"{BASE_URL}/videos/{task_id}", headers=HEADERS, timeout=20)
         poll.raise_for_status()
         data = poll.json()
         status = str(data.get("status", "")).lower()
