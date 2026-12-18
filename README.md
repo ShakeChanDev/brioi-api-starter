@@ -1,14 +1,16 @@
 # Brioi AI API Starter Kit (LLMs, Video, Image, Audio & Coding Tools)
 
-Production-ready scripts, tiered cost-routing examples, and importable **n8n** workflows for accessing **Nano Banana 3 (1K–8K)**, **HappyWan / Prime (45s)**, **Grok Imagine Video 1.5**, **Seedance 2.5 / Flash**, **Kling 4.0**, **Seed Audio 1.5**, **Claude 5.5**, **GPT-6.2**, **Gemini 4**, **Qwen 4 Max (1M)**, **MiniMax M4 (1M)**, and **DeepSeek V4** through one unified API key.
+Production-ready scripts, tiered cost-routing examples, and importable **n8n** workflows for accessing **Meta Muse Video 2.0**, **Muse Image 2.0 (2K)**, **Kling 4.5 Preview (45s)**, **PixVerse V7 (60s / 2K)**, **Nano Banana 3 (1K–8K)**, **HappyWan / Prime (45s)**, **Grok Imagine Video 1.5**, **Seedance 2.5 / Flash**, **Kling 4.0**, **Seed Audio 1.5**, **Claude 5.5**, **GPT-6.3 Astra**, **GPT-6.2**, **Gemini 4**, **Qwen 4 Max (1M)**, **MiniMax M4 (1M)**, and **DeepSeek V4.1** through one unified API key.
 
 - **Live Model Pricing Ledger**: [brioi.com/en/pricing/](https://brioi.com/en/pricing/?from=github) ([中文价格表](https://brioi.com/pricing/?from=github)) · [Cheapest AI API Leaderboard](https://brioi.com/en/pricing/cheapest/?from=github)
-- **AI Video API Cost Calculator (Seedance 2.5 / HappyWan / Grok 1.5 / Kling 4.0)**: [brioi.com/en/tools/ai-video-api-cost-calculator/](https://brioi.com/en/tools/ai-video-api-cost-calculator/?from=github)
-- **AI Image API Pricing Comparison (Nano Banana 3 1K–8K / GPT Image 2 / Seedream 5.5)**: [brioi.com/en/tools/ai-image-api-pricing/](https://brioi.com/en/tools/ai-image-api-pricing/?from=github)
+- **NEW — Meta Muse Video 2.0 & Image 2.0 Playgrounds**: [Muse Video 2.0 ($0.0098/s output-only)](https://brioi.com/en/models/muse-video-2/?from=github#playground) · [Muse Image 2.0 ($0.0075/img, 10 free refs)](https://brioi.com/en/models/muse-image-2/?from=github#playground) · [Muse Video 2.0 vs Seedance 2.5 vs Kling 4.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github)
+- **NEW — 2026 Codex Pricing & API Breakdown**: [Plus/Pro vs. Codex CLI API Cost (`gpt-6.3-astra` / `gpt-6.2-sol`)](https://brioi.com/en/articles/codex-api-pricing/?from=github)
+- **AI Video API Cost Calculator (Muse 2.0 / Kling 4.5 / Seedance 2.5 / HappyWan / Grok 1.5)**: [brioi.com/en/tools/ai-video-api-cost-calculator/](https://brioi.com/en/tools/ai-video-api-cost-calculator/?from=github)
+- **AI Image API Pricing Comparison (Muse Image 2.0 / Nano Banana 3 1K–8K / GPT Image 2 / Seedream 5.5)**: [brioi.com/en/tools/ai-image-api-pricing/](https://brioi.com/en/tools/ai-image-api-pricing/?from=github)
 - **Claude Pro / Max vs API Break-Even Calculator**: [brioi.com/en/tools/claude-max-vs-api/](https://brioi.com/en/tools/claude-max-vs-api/?from=github)
 - **Interactive Tool Config Generators (Claude Code / Cursor / Codex / n8n / LiteLLM / Open WebUI)**: [brioi.com/en/integrations/](https://brioi.com/en/integrations/?from=github)
 - **API Error Clinic (429 / 403 / Cache Miss / 504)**: [brioi.com/en/errors/](https://brioi.com/en/errors/?from=github)
-- **Live Dataset — Claude Account Survival Telemetry (1,706+ Tracked Accounts)**: [brioi.com/en/articles/claude-ban-stats/](https://brioi.com/en/articles/claude-ban-stats/?from=github)
+- **Live Dataset — Claude Account Survival Telemetry (2,066+ Tracked Accounts)**: [brioi.com/en/articles/claude-ban-stats/](https://brioi.com/en/articles/claude-ban-stats/?from=github)
 - **Machine-Readable Specs for AI Agents**: [llms-full.txt (EN)](https://brioi.com/en/llms-full.txt) · [llms-full.txt (ZH)](https://brioi.com/llms-full.txt) · [Live Pricing JSON](https://brioi.com/en/pricing/data.json)
 
 ## About Brioi
@@ -17,10 +19,32 @@ Production-ready scripts, tiered cost-routing examples, and importable **n8n** w
 
 ---
 
+## Estimate a workload before you create a key
+
+Run [launch_costs.mjs](examples/launch_costs.mjs) with Node.js 20 or newer. It needs no dependencies or account. Each live run reads the [public Brioi catalog](https://brioi.com/pricing/data.json) once. It never starts a generation.
+
+```sh
+node examples/launch_costs.mjs --live
+node examples/launch_costs.mjs --live --cny --json
+# Repeat a comparison from a saved copy of pricing/data.json
+node examples/launch_costs.mjs --file data.json
+```
+
+Each row includes a calculator link with the same inputs. Check the catalog timestamp before using an estimate. Saved files preserve a quote, while the linked pages recalculate using the rates they currently display. Your API key group may have a different rate.
+
+| Question | What the example compares |
+| --- | --- |
+| [GPT-6.3 Astra](https://brioi.com/en/models/gpt-6-3-astra/?from=starter#token-cost-272001-0-4000) | Compare 272,000 and 272,001 input tokens at 4,000 output tokens. The long-context tier applies to the entire request. Cached tokens count toward input length. |
+| [MiniMax H3 Max Turbo](https://brioi.com/en/models/minimax-h3-max-turbo/?from=starter#batch-cost-6-10-4) | Generate ten 6-second clips at 480p and remake two or four at 768p. Only the remade clips reach 768p. Compare this with making all ten directly at 768p. |
+| [GPT Image 2.5](https://brioi.com/en/models/gpt-image-2-5/?model=gpt-image-2.5-flare&from=starter#image-cost-100-0-0-3000-1000) and [2.6](https://brioi.com/en/models/gpt-image-2-6/?model=gpt-image-2.6-flare&from=starter#image-cost-100-0-0-3000-1000) | Estimate 1,000 one-image requests at two output sizes in tokens. Each request has 100 uncached text tokens and no image input. Flare and Sunburst use separate catalog entries. GIFs are outside this example. |
+| [MAGI-2](https://brioi.com/en/models/magi-2/?from=starter#magi-cost-video-10-1) | Compare a 10-second output with and without a video reference in each of two named Brioi groups. Reference footage changes the rate per output second. |
+
 ## What's Included
 
 | File | What It Does | Docs / Model Specs |
 | --- | --- | --- |
+| `examples/muse_2_video_and_image.py` | **Meta Muse Video 2.0** (4–30s, 21:9, 20 img + 5 vid + 5 audio refs, output-only billing) & **Muse Image 2.0** (native 2K, up to 10 free ref images) | [Muse 2 Guide](https://brioi.com/en/articles/muse-2-api/?from=github) · [Muse Video 2.0 vs Seedance 2.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github) · [Muse Image 2.0 vs GPT Image 2](https://brioi.com/en/vs/muse-image-2-vs-gpt-image-2/?from=github) |
+| `examples/kling_4_5_draft_finalize.py` | **Kling 4.5 Preview** 4–45s native-audio 480p draft rendering + optional 24h `POST /v1/videos/{id}/finalize` 1080p upscale (`Kling \| Official`) | [Kling 4.5 Preview Guide](https://brioi.com/en/articles/kling-4-5-api/?from=github) · [Model Specs](https://brioi.com/en/models/kling-4-5-preview/?from=github) |
 | `examples/nano_banana_3_8k.py` | Synchronous **Nano Banana 3** (1K draft → 8K final) via native Gemini `generateContent` with 3-step image extraction & 8K `inlineData` base64 handling | [Nano Banana 3 Guide](https://brioi.com/en/articles/nano-banana-3-api/?from=github) · [Nano Banana 3 vs GPT Image 2](https://brioi.com/en/vs/nano-banana-3-vs-gpt-image-2-vs-seedream-5-5/?from=github) |
 | `examples/new_video_models.py` | Unified async `/v1/videos` runner switching cleanly across **HappyWan / Prime** (45s), **Grok Imagine Video 1.5** (1080p audio), **Seedance 2.5 Flash**, and **Kling 4.0** | [HappyWan vs Seedance 2.5](https://brioi.com/en/vs/happywan-vs-seedance-2-5-vs-wan-3-0/?from=github) · [Grok 1.5 vs Seedance 2.5](https://brioi.com/en/vs/grok-imagine-1-5-vs-seedance-2-5-vs-kling-4-0/?from=github) |
 | `examples/seed_audio_1_5.py` | Async `/v1/audios/generations` examples for **Seed Audio 1.5**: voice/SFX synthesis, 6-track stem separation, and video dubbing | [Seed Audio 1.5 Guide](https://brioi.com/en/articles/seed-audio-1-5-api/?from=github) · [Model Specs](https://brioi.com/en/models/seed-audio-1-5/?from=github) |
@@ -32,7 +56,9 @@ Production-ready scripts, tiered cost-routing examples, and importable **n8n** w
 
 ---
 
-## Quick Start
+## Run examples that call a model
+
+The following examples can incur charges. Check the selected model and how many requests a script makes before running it. Set `BRIOI_API_KEY` in your shell for scripts that read environment variables.
 
 1. Copy `.env.example` to `.env` and add your API key from [vip.brioi.com](https://vip.brioi.com/sign-up?aff=TgfQ):
    ```bash
@@ -41,6 +67,13 @@ Production-ready scripts, tiered cost-routing examples, and importable **n8n** w
 2. Run any example:
    ```bash
    pip install requests openai
+
+   # Meta Muse Video 2.0 (21:9 audiovisual, output-only billing) & Muse Image 2.0 (native 2K)
+   python3 examples/muse_2_video_and_image.py --mode video --duration 5 --aspect-ratio 21:9
+   python3 examples/muse_2_video_and_image.py --mode image --aspect-ratio 16:9
+
+   # Kling 4.5 Preview 480p draft (+ --finalize-1080p in Kling | Official)
+   python3 examples/kling_4_5_draft_finalize.py --duration 5 --resolution 480p
 
    # Nano Banana 3 synchronous 1K -> 8K generation (native Gemini generateContent)
    python3 examples/nano_banana_3_8k.py
