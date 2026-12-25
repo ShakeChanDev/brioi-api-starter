@@ -1,0 +1,7 @@
+{
+  "seedance": [{ "model": "seedance-2-6", "resolution": "720p", "seconds": 7200 }],
+  "muse": [{ "model": "muse-video-2.0", "resolution": "720p", "seconds": 1200 }],
+  "kling": [{ "model": "kling-4.5-preview", "resolution": "480p", "seconds": 1800 }],
+  "wan": [{ "model": "wan3.0-video", "resolution": "480p", "seconds": 3000 }],
+  "midjourney": [{ "model": "mj_imagine", "calls": 600 }]
+}

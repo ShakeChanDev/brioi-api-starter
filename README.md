@@ -1,21 +1,21 @@
 # Brioi AI API Starter Kit (LLMs, Video, Image, Audio & Coding Tools)
 
-Production-ready scripts, tiered cost-routing examples, and importable **n8n** workflows for accessing **Meta Muse Video 2.0**, **Muse Image 2.0 (2K)**, **Kling 4.5 Preview (45s)**, **PixVerse V7 (60s / 2K)**, **Nano Banana 3 (1K–8K)**, **HappyWan / Prime (45s)**, **Grok Imagine Video 1.5**, **Seedance 2.5 / Flash**, **Kling 4.0**, **Seed Audio 1.5**, **Claude 5.5**, **GPT-6.3 Astra**, **GPT-6.2**, **Gemini 4**, **Qwen 4 Max (1M)**, **MiniMax M4 (1M)**, and **DeepSeek V4.1** through one unified API key.
+Production-ready scripts, tiered cost-routing examples, and importable **n8n** workflows for accessing **Meta Muse Video 2.0**, **Muse Image 2.0 (2K)**, **Kling 4.5 Preview (45s)**, **PixVerse V7 (60s / 2K)**, **Nano Banana 3 (1K–8K)**, **HappyWan / Prime (45s)**, **Grok Imagine Video 1.5**, **Seedance 2.6 / 2.5 / Flash**, **Kling 4.0**, **Seed Audio 1.5**, **Claude 5.6 / 5.5**, **GPT-6.3 Astra**, **GPT-6.2**, **Gemini 4**, **Qwen 4 Max (1M)**, **MiniMax M4 (1M)**, and **DeepSeek V4.1** through one unified API key.
 
 - **Live Model Pricing Ledger**: [brioi.com/en/pricing/](https://brioi.com/en/pricing/?from=github) ([中文价格表](https://brioi.com/pricing/?from=github)) · [Cheapest AI API Leaderboard](https://brioi.com/en/pricing/cheapest/?from=github)
-- **NEW — Meta Muse Video 2.0 & Image 2.0 Playgrounds**: [Muse Video 2.0 ($0.0098/s output-only)](https://brioi.com/en/models/muse-video-2/?from=github#playground) · [Muse Image 2.0 ($0.0075/img, 10 free refs)](https://brioi.com/en/models/muse-image-2/?from=github#playground) · [Muse Video 2.0 vs Seedance 2.5 vs Kling 4.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github)
+- **NEW — Meta Muse Video 2.0 & Image 2.0 Playgrounds**: [Muse Video 2.0 (live per-second rates)](https://brioi.com/en/models/muse-video-2/?from=github#playground) · [Muse Image 2.0 (native 2K, 10 free refs)](https://brioi.com/en/models/muse-image-2/?from=github#playground) · [Muse Video 2.0 vs Seedance 2.5 vs Kling 4.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github)
 - **NEW — 2026 Codex Pricing & API Breakdown**: [Plus/Pro vs. Codex CLI API Cost (`gpt-6.3-astra` / `gpt-6.2-sol`)](https://brioi.com/en/articles/codex-api-pricing/?from=github)
 - **AI Video API Cost Calculator (Muse 2.0 / Kling 4.5 / Seedance 2.5 / HappyWan / Grok 1.5)**: [brioi.com/en/tools/ai-video-api-cost-calculator/](https://brioi.com/en/tools/ai-video-api-cost-calculator/?from=github)
 - **AI Image API Pricing Comparison (Muse Image 2.0 / Nano Banana 3 1K–8K / GPT Image 2 / Seedream 5.5)**: [brioi.com/en/tools/ai-image-api-pricing/](https://brioi.com/en/tools/ai-image-api-pricing/?from=github)
 - **Claude Pro / Max vs API Break-Even Calculator**: [brioi.com/en/tools/claude-max-vs-api/](https://brioi.com/en/tools/claude-max-vs-api/?from=github)
 - **Interactive Tool Config Generators (Claude Code / Cursor / Codex / n8n / LiteLLM / Open WebUI)**: [brioi.com/en/integrations/](https://brioi.com/en/integrations/?from=github)
 - **API Error Clinic (429 / 403 / Cache Miss / 504)**: [brioi.com/en/errors/](https://brioi.com/en/errors/?from=github)
-- **Live Dataset — Claude Account Survival Telemetry (2,066+ Tracked Accounts)**: [brioi.com/en/articles/claude-ban-stats/](https://brioi.com/en/articles/claude-ban-stats/?from=github)
+- **Live Dataset — Claude Account Survival Telemetry (2,485+ Tracked Accounts)**: [brioi.com/en/articles/claude-ban-stats/](https://brioi.com/en/articles/claude-ban-stats/?from=github)
 - **Machine-Readable Specs for AI Agents**: [llms-full.txt (EN)](https://brioi.com/en/llms-full.txt) · [llms-full.txt (ZH)](https://brioi.com/llms-full.txt) · [Live Pricing JSON](https://brioi.com/en/pricing/data.json)
 
 ## About Brioi
 
-[Brioi](https://brioi.com/en/?from=github) is an enterprise unified multi-modal AI API gateway (an [OpenRouter alternative](https://brioi.com/en/vs/openrouter/?from=github) supporting frontier LLMs, video, 8K image, and audio models from one pay-as-you-go balance). It exposes OpenAI-compatible (`/v1`), native Anthropic (`/v1/messages`), native Google Gemini (`/v1beta`), async video (`/v1/videos`), async image (`/v1/images/async/generations`), and async audio (`/v1/audios/generations`) endpoints with 0% top-up fees, per-key spend caps, commercial invoices/NDAs, and refundable unused balances.
+[Brioi](https://brioi.com/en/?from=github) is an enterprise unified multi-modal AI API gateway (an [OpenRouter alternative](https://brioi.com/en/vs/openrouter/?from=github) supporting frontier LLMs, video, 8K image, and audio models from one pay-as-you-go balance). It exposes OpenAI-compatible (`/v1`), native Anthropic (`/v1/messages`), native Google Gemini (`/v1beta`), async video (`/v1/videos`), async image (`/v1/images/async/generations`), and async audio (`/v1/audios/generations`) endpoints with 0% platform top-up fees on USDT (third-party card gateway fees shown live at checkout), per-key spend caps, commercial invoices/NDAs, and refundable unused balances.
 
 ---
 
@@ -38,6 +38,21 @@ Each row includes a calculator link with the same inputs. Check the catalog time
 | [MiniMax H3 Max Turbo](https://brioi.com/en/models/minimax-h3-max-turbo/?from=starter#batch-cost-6-10-4) | Generate ten 6-second clips at 480p and remake two or four at 768p. Only the remade clips reach 768p. Compare this with making all ten directly at 768p. |
 | [GPT Image 2.5](https://brioi.com/en/models/gpt-image-2-5/?model=gpt-image-2.5-flare&from=starter#image-cost-100-0-0-3000-1000) and [2.6](https://brioi.com/en/models/gpt-image-2-6/?model=gpt-image-2.6-flare&from=starter#image-cost-100-0-0-3000-1000) | Estimate 1,000 one-image requests at two output sizes in tokens. Each request has 100 uncached text tokens and no image input. Flare and Sunburst use separate catalog entries. GIFs are outside this example. |
 | [MAGI-2](https://brioi.com/en/models/magi-2/?from=starter#magi-cost-video-10-1) | Compare a 10-second output with and without a video reference in each of two named Brioi groups. Reference footage changes the rate per output second. |
+
+
+## Budget a team before you create keys
+
+Run [examples/team_budget.mjs](examples/team_budget.mjs) (Node 20+, zero dependencies) to read Brioi's live public rate feed (`https://brioi.com/en/pricing/data.json`) and estimate per-department or per-studio spend plus recommended per-key caps (default 20% headroom). It never calls a model or requires an account.
+
+```sh
+node examples/team_budget.mjs examples/plans/departments.json
+node examples/team_budget.mjs examples/plans/video-studio.json --headroom 1.25
+```
+
+- Full procurement checklist: [AI API Procurement Checklist](https://brioi.com/en/articles/enterprise-ai-api-procurement-checklist/?from=github)
+- Studio episode budgeting: [AI Drama Production Cost](https://brioi.com/en/articles/ai-drama-cost/?from=github)
+- Coding plan vs. API comparison: [Best AI Coding Plans (2026)](https://brioi.com/en/articles/best-ai-coding-plans/?from=github)
+- Managed gateway vs. proxy comparison: [LiteLLM Alternatives (2026)](https://brioi.com/en/articles/litellm-alternatives/?from=github)
 
 ## What's Included
 

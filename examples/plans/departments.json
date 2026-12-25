@@ -1,0 +1,7 @@
+{
+  "engineering": [{ "model": "claude-sonnet-5-6", "inputM": 400, "outputM": 40 }],
+  "product-ops": [{ "model": "gpt-6.3-astra", "inputM": 60, "outputM": 12 }],
+  "support-bot": [{ "model": "deepseek-v4.1-flash-1214", "inputM": 300, "outputM": 60 }],
+  "marketing": [{ "model": "nano-banana-3", "calls": 1500 }],
+  "video": [{ "model": "seedance-2-6", "resolution": "480p", "seconds": 10000 }]
+}
