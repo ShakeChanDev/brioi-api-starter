@@ -1,7 +1,8 @@
 # Brioi AI API Starter Kit (LLMs, Video, Image, Audio & Coding Tools)
 
-Production-ready scripts, tiered cost-routing examples, and importable **n8n** workflows for accessing **Meta Muse Video 2.0**, **Muse Image 2.0 (2K)**, **Kling 4.5 Preview (45s)**, **PixVerse V7 (60s / 2K)**, **Nano Banana 3 (1K–8K)**, **HappyWan / Prime (45s)**, **Grok Imagine Video 1.5**, **Seedance 2.6 / 2.5 / Flash**, **Kling 4.0**, **Seed Audio 1.5**, **Claude 5.6 / 5.5**, **GPT-6.3 Astra**, **GPT-6.2**, **Gemini 4**, **Qwen 4 Max (1M)**, **MiniMax M4 (1M)**, and **DeepSeek V4.1** through one unified API key.
+Production-ready scripts, tiered cost-routing examples, and importable **n8n** workflows for accessing **Kling Image 4.0 (Native 2K/4K/8K + 10-Ref Series)**, **Recraft V4.1 Vector (Editable SVG)**, **Meta Muse Video 2.0**, **Muse Image 2.0 (2K)**, **Kling 4.5 Preview (45s)**, **PixVerse V7 (60s / 2K)**, **Nano Banana 3 (1K–8K)**, **HappyWan / Prime (45s)**, **Grok Imagine Video 1.5**, **Seedance 2.6 / 2.5 / Flash**, **Kling 4.0**, **Midjourney (all 13 async REST actions)**, **Seed Audio 1.5**, **Claude 5.6 / 5.5**, **GPT-6.3 Astra**, **GPT-6.2**, **Gemini 4**, **Qwen 4 Max (1M)**, **MiniMax M4 (1M)**, and **DeepSeek V4.1** through one unified API key.
 
+- **NEW — Kling Image 4.0 (Native 8K Async + 10-Ref Series) & Recraft V4.1 Editable SVG**: [Kling Image 4.0 Playground & Live Rates](https://brioi.com/en/models/kling-image-4-0/?from=github#playground) · [Kling Image 4.0 Guide](https://brioi.com/en/articles/kling-image-4-0-api/?from=github) · [Recraft V4.1 Vector SVG](https://brioi.com/en/models/recraft-v4-1-vector/?from=github#playground)
 - **Live Model Pricing Ledger**: [brioi.com/en/pricing/](https://brioi.com/en/pricing/?from=github) ([中文价格表](https://brioi.com/pricing/?from=github)) · [Cheapest AI API Leaderboard](https://brioi.com/en/pricing/cheapest/?from=github)
 - **NEW — Meta Muse Video 2.0 & Image 2.0 Playgrounds**: [Muse Video 2.0 (live per-second rates)](https://brioi.com/en/models/muse-video-2/?from=github#playground) · [Muse Image 2.0 (native 2K, 10 free refs)](https://brioi.com/en/models/muse-image-2/?from=github#playground) · [Muse Video 2.0 vs Seedance 2.5 vs Kling 4.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github)
 - **NEW — 2026 Codex Pricing & API Breakdown**: [Plus/Pro vs. Codex CLI API Cost (`gpt-6.3-astra` / `gpt-6.2-sol`)](https://brioi.com/en/articles/codex-api-pricing/?from=github)
@@ -58,6 +59,8 @@ node examples/team_budget.mjs examples/plans/video-studio.json --headroom 1.25
 
 | File | What It Does | Docs / Model Specs |
 | --- | --- | --- |
+| `examples/kling_image_4_0.py` | **Kling Image 4.0** async native `2k`/`4k`/`8k` generation, up to 10 JPEG/PNG reference images (billed once per request), and coherent `result_type="series"` batches (`--dry-run` reads live Brioi JSON catalog) | [Kling Image 4.0 Docs](https://brioi.com/en/docs/kling-image-4-0-image-generation-editing/?from=github) · [Pricing & Setup Guide](https://brioi.com/en/articles/kling-image-4-0-api/?from=github) |
+| `examples/recraft_v4_1_vector.py` | **Recraft V4.1 Vector** async text-to-editable-SVG generator across 5 aspect ratios | [Recraft V4.1 Docs](https://brioi.com/en/docs/recraft-v4-1-vector-svg-generation/?from=github) · [SVG Guide](https://brioi.com/en/articles/recraft-v4-1-vector-api/?from=github) |
 | `examples/muse_2_video_and_image.py` | **Meta Muse Video 2.0** (`Muse` Economy output-only vs. `Muse \| Official` C2PA + `21:9` edit, 4–30s, `edit` & `previous_video`, failed-job auto-refund) & **Muse Image 2.0** (native 2K, up to 10 free ref images) | [Muse Video 2.0 Docs](https://brioi.com/en/docs/muse-video-2/?from=github) · [Muse 2 Guide](https://brioi.com/en/articles/muse-2-api/?from=github) · [Muse Video 2.0 vs Seedance 2.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github) |
 | `examples/kling_4_5_draft_finalize.py` | **Kling 4.5 Preview** 3–45s native-audio `480p` draft + optional 24h `POST /v1/videos/{id}/finalize` `1080p` upscale (`Kling \| Official`) and `1–9`/`1–10` multi-image references | [Kling 4.5 Docs](https://brioi.com/en/docs/kling-4-5-preview-video-generation/?from=github) · [Model & Calculator](https://brioi.com/en/models/kling-4-5-preview/?from=github) |
 | `examples/nano_banana_3_8k.py` | Synchronous **Nano Banana 3** (1K draft → 8K final) via native Gemini `generateContent` with 3-step image extraction & 8K `inlineData` base64 handling | [Nano Banana 3 Guide](https://brioi.com/en/articles/nano-banana-3-api/?from=github) · [Nano Banana 3 vs GPT Image 2](https://brioi.com/en/vs/nano-banana-3-vs-gpt-image-2-vs-seedream-5-5/?from=github) |
@@ -83,6 +86,13 @@ The following examples can incur charges. Check the selected model and how many 
    ```bash
    pip install requests openai
 
+   # Kling Image 4.0 native 8K or 4-image coherent series (--dry-run inspects live rates & payload without billing)
+   python3 examples/kling_image_4_0.py --resolution 8k --aspect-ratio 16:9 --dry-run
+   python3 examples/kling_image_4_0.py --result-type series -n 4 --resolution 2k --ref-image https://example.com/mug.png --dry-run
+
+   # Recraft V4.1 Vector native editable SVG
+   python3 examples/recraft_v4_1_vector.py --aspect-ratio 1:1 --dry-run
+
    # Meta Muse Video 2.0 (21:9 audiovisual; Muse Economy output-only or Muse | Official C2PA) & Muse Image 2.0 (native 2K)
    python3 examples/muse_2_video_and_image.py --mode video --duration 5 --aspect-ratio 21:9
    python3 examples/muse_2_video_and_image.py --mode image --aspect-ratio 16:9
@@ -103,8 +113,10 @@ The following examples can incur charges. Check the selected model and how many 
 ## Protocol Endpoints
 
 - **OpenAI-compatible (Chat / Responses / Images / Video)**: `https://vip.brioi.com/v1`
-- **Native Anthropic (`/v1/messages`, preserves Prompt Caching — supports Claude 5.5, Qwen 4 Max & MiniMax M4)**: `https://vip.brioi.com`
+- **Native Anthropic (`/v1/messages`, preserves Prompt Caching — supports Claude 5.6 / 5.5, Qwen 4 Max & MiniMax M4)**: `https://vip.brioi.com`
 - **Native Google Gemini (`/v1beta` — supports Gemini 4 & Nano Banana 3 1K–8K sync)**: `https://vip.brioi.com`
+- **Async Image Generation & Multi-Ref Edits (Kling Image 4.0 2K/4K/8K, Recraft V4.1 SVG, Muse Image 2.0, GPT Image 2/2.6)**: `https://vip.brioi.com/v1/images/async/generations` & `/v1/images/async/edits`
+- **Midjourney Async REST (all 13 actions: Imagine 2×2, U1–U4 Upscale, V1–V4 Variation, Blend, Describe, Vary Region Inpaint, Zoom, Pan, Modal)**: `https://vip.brioi.com/mj/submit/{imagine,action,blend,describe,modal}`
 - **Async Audio Generation (Seed Audio 1.5)**: `https://vip.brioi.com/v1/audios/generations`
 - **Free Direct Media Upload (50 MiB image/audio, 200 MiB video, 20h HTTPS link)**: `https://vip.brioi.com/v1/media/upload`
 - **Full API Docs**: [brioi.com/en/docs/](https://brioi.com/en/docs/?from=github)
