@@ -58,8 +58,8 @@ node examples/team_budget.mjs examples/plans/video-studio.json --headroom 1.25
 
 | File | What It Does | Docs / Model Specs |
 | --- | --- | --- |
-| `examples/muse_2_video_and_image.py` | **Meta Muse Video 2.0** (4–30s, 21:9, 20 img + 5 vid + 5 audio refs, output-only billing) & **Muse Image 2.0** (native 2K, up to 10 free ref images) | [Muse 2 Guide](https://brioi.com/en/articles/muse-2-api/?from=github) · [Muse Video 2.0 vs Seedance 2.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github) · [Muse Image 2.0 vs GPT Image 2](https://brioi.com/en/vs/muse-image-2-vs-gpt-image-2/?from=github) |
-| `examples/kling_4_5_draft_finalize.py` | **Kling 4.5 Preview** 4–45s native-audio 480p draft rendering + optional 24h `POST /v1/videos/{id}/finalize` 1080p upscale (`Kling \| Official`) | [Kling 4.5 Preview Guide](https://brioi.com/en/articles/kling-4-5-api/?from=github) · [Model Specs](https://brioi.com/en/models/kling-4-5-preview/?from=github) |
+| `examples/muse_2_video_and_image.py` | **Meta Muse Video 2.0** (`Muse` Economy output-only vs. `Muse \| Official` C2PA + `21:9` edit, 4–30s, `edit` & `previous_video`, failed-job auto-refund) & **Muse Image 2.0** (native 2K, up to 10 free ref images) | [Muse Video 2.0 Docs](https://brioi.com/en/docs/muse-video-2/?from=github) · [Muse 2 Guide](https://brioi.com/en/articles/muse-2-api/?from=github) · [Muse Video 2.0 vs Seedance 2.5](https://brioi.com/en/vs/muse-video-2-vs-seedance-2-5/?from=github) |
+| `examples/kling_4_5_draft_finalize.py` | **Kling 4.5 Preview** 3–45s native-audio `480p` draft + optional 24h `POST /v1/videos/{id}/finalize` `1080p` upscale (`Kling \| Official`) and `1–9`/`1–10` multi-image references | [Kling 4.5 Docs](https://brioi.com/en/docs/kling-4-5-preview-video-generation/?from=github) · [Model & Calculator](https://brioi.com/en/models/kling-4-5-preview/?from=github) |
 | `examples/nano_banana_3_8k.py` | Synchronous **Nano Banana 3** (1K draft → 8K final) via native Gemini `generateContent` with 3-step image extraction & 8K `inlineData` base64 handling | [Nano Banana 3 Guide](https://brioi.com/en/articles/nano-banana-3-api/?from=github) · [Nano Banana 3 vs GPT Image 2](https://brioi.com/en/vs/nano-banana-3-vs-gpt-image-2-vs-seedream-5-5/?from=github) |
 | `examples/new_video_models.py` | Unified async `/v1/videos` runner switching cleanly across **HappyWan / Prime** (45s), **Grok Imagine Video 1.5** (1080p audio), **Seedance 2.5 Flash**, and **Kling 4.0** | [HappyWan vs Seedance 2.5](https://brioi.com/en/vs/happywan-vs-seedance-2-5-vs-wan-3-0/?from=github) · [Grok 1.5 vs Seedance 2.5](https://brioi.com/en/vs/grok-imagine-1-5-vs-seedance-2-5-vs-kling-4-0/?from=github) |
 | `examples/seed_audio_1_5.py` | Async `/v1/audios/generations` examples for **Seed Audio 1.5**: voice/SFX synthesis, 6-track stem separation, and video dubbing | [Seed Audio 1.5 Guide](https://brioi.com/en/articles/seed-audio-1-5-api/?from=github) · [Model Specs](https://brioi.com/en/models/seed-audio-1-5/?from=github) |
@@ -83,11 +83,11 @@ The following examples can incur charges. Check the selected model and how many 
    ```bash
    pip install requests openai
 
-   # Meta Muse Video 2.0 (21:9 audiovisual, output-only billing) & Muse Image 2.0 (native 2K)
+   # Meta Muse Video 2.0 (21:9 audiovisual; Muse Economy output-only or Muse | Official C2PA) & Muse Image 2.0 (native 2K)
    python3 examples/muse_2_video_and_image.py --mode video --duration 5 --aspect-ratio 21:9
    python3 examples/muse_2_video_and_image.py --mode image --aspect-ratio 16:9
 
-   # Kling 4.5 Preview 480p draft (+ --finalize-1080p in Kling | Official)
+   # Kling 4.5 Preview 480p draft (+ --finalize-1080p in Kling | Official, or --ref-image for multi-image)
    python3 examples/kling_4_5_draft_finalize.py --duration 5 --resolution 480p
 
    # Nano Banana 3 synchronous 1K -> 8K generation (native Gemini generateContent)
@@ -107,7 +107,7 @@ The following examples can incur charges. Check the selected model and how many 
 - **Native Google Gemini (`/v1beta` — supports Gemini 4 & Nano Banana 3 1K–8K sync)**: `https://vip.brioi.com`
 - **Async Audio Generation (Seed Audio 1.5)**: `https://vip.brioi.com/v1/audios/generations`
 - **Free Direct Media Upload (50 MiB image/audio, 200 MiB video, 20h HTTPS link)**: `https://vip.brioi.com/v1/media/upload`
-- **Full API Docs**: [docs.brioi.com/english/](https://docs.brioi.com/english/)
+- **Full API Docs**: [brioi.com/en/docs/](https://brioi.com/en/docs/?from=github)
 
 ## License
 
